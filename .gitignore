@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+data/raw/
+data/prepared/
+tmp/
+archive/
+review/
+output/github-upload/
+output/release/
+.git/
