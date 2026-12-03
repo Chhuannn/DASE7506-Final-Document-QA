@@ -1,0 +1,17 @@
+{
+  "created_utc": "2026-12-03T09:00:23.974278+00:00",
+  "pdf": "output\\pdf\\DASE7506_3036707020_CHEN_CHUHAN_DRAFT.pdf",
+  "pages": 8,
+  "main_text_pages": 6,
+  "draft": true,
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "dependencies": {
+    "reportlab": "4.4.9",
+    "matplotlib": "3.9.0",
+    "pypdf": "6.21.4",
+    "Pillow": "10.4.0"
+  },
+  "source_sha256": "daa52be1fe91cca26f3e5a8d4b09f237fc1d3edfb88b4ca3d838535b64c997be",
+  "predictions_sha256": "d0116494e2f6e0ca93db3aaf08e444fe66a11fec2e80b7bc11c5e0e522f1ad84",
+  "independent_human_citation_review": false
+}

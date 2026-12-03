@@ -1,0 +1,6 @@
+{
+  "status": "aborted_development_run",
+  "reason": "The 8192-token window was smaller than the conservative byte-token bound for one Top 5 input. Stopped rather than clip passages or continue an invalid comparison.",
+  "replacement": "runs/pilot-v3",
+  "use_as_final_pilot": false
+}

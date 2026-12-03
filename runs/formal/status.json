@@ -1,0 +1,31 @@
+{
+  "state": "completed_with_invalid_outputs",
+  "started_utc": "2026-12-03T06:00:04.569298+00:00",
+  "controller_pid": 25688,
+  "parent_terminal_pid": 22648,
+  "expected_calls": 1000,
+  "completed_calls": 1000,
+  "completed_questions": 200,
+  "invalid_outputs": 1,
+  "launch_mode": "independent Windows PowerShell terminal",
+  "automatic_resume": false,
+  "stdout_log": "runs/formal/console.log",
+  "estimated_minutes_from_pilot": 108.68700981644604,
+  "system_sleep_prevention_active": false,
+  "updated_utc": "2026-12-03T07:51:02.559017+00:00",
+  "experiment_pid": 29180,
+  "command": [
+    "C:\\Users\\陈楚涵\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-u",
+    "C:\\Users\\陈楚涵\\Documents\\ChatGPT\\7506\\final-document-qa\\qa.py",
+    "run",
+    "--split",
+    "test",
+    "--output",
+    "C:\\Users\\陈楚涵\\Documents\\ChatGPT\\7506\\final-document-qa\\runs\\formal"
+  ],
+  "elapsed_seconds": 6658.0,
+  "exit_code": 0,
+  "finished_utc": "2026-12-03T07:51:02.559017+00:00",
+  "completion_check": "runs/formal/completion_check.json"
+}

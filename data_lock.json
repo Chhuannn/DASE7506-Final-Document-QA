@@ -1,0 +1,10 @@
+{
+  "source_sha256": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9",
+  "official_evaluator_sha256": "6c27d9393600a8e6c665adb2dc2c966ae7c7a70960064eb032711dc58914956a",
+  "prepared_files": {
+    "corpus.jsonl": "d0f084c9b4bea3a1e5254f98e5d7ae215c3bba3e16edd391e58e3dbd9c005fce",
+    "dev.jsonl": "7deda8ed3674d107d66b533def786bdc8ee28952572a5375546fb9f99e8d7180",
+    "test_candidates.jsonl": "d6a05769fbe7bd523ee5f33875dbb4f9e19426fc8dd5918bfbf6b92c9f8e7231",
+    "provenance.json": "e89af7a2c2d20babcfef2bb581d3fd65cf85d9c6a6f2f28902f7eb3b725c5f79"
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "created_utc": "2026-12-03T07:58:16.843913+00:00",
+  "prediction_sha256": "d0116494e2f6e0ca93db3aaf08e444fe66a11fec2e80b7bc11c5e0e522f1ad84",
+  "audit": "Frozen code, configuration, data, order, all rankings/prompts, raw answer parsing, scores, coverage and standard metric parity passed.",
+  "n_questions": 200,
+  "n_calls": 1000,
+  "n_article_clusters": 38,
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261203,
+    "unit": "source article, paired across conditions",
+    "method": "sample 38 articles with replacement; retain all sampled questions; recompute question-weighted means; linear-interpolated percentile 95% intervals",
+    "multiplicity": "Pointwise intervals, not simultaneous familywise intervals. No p-values or significance tests computed; Holm is therefore not applied."
+  },
+  "condition_ci95": {
+    "closed": {
+      "em": [
+        6.185567010309279,
+        15.196078431372548
+      ],
+      "f1": [
+        15.65129214206889,
+        25.163546693658212
+      ]
+    },
+    "top1": {
+      "em": [
+        45.176864126952836,
+        61.691542288557216
+      ],
+      "f1": [
+        59.49657413082728,
+        73.02447432138815
+      ]
+    },
+    "top3": {
+      "em": [
+        41.20603015075377,
+        59.5959595959596
+      ],
+      "f1": [
+        59.03233875614064,
+        72.5698831821024
+      ]
+    },
+    "top5": {
+      "em": [
+        41.025000000000006,
+        59.02605321507758
+      ],
+      "f1": [
+        59.32183443064091,
+        72.87692701376324
+      ]
+    },
+    "oracle": {
+      "em": [
+        57.36040609137056,
+        73.26732673267327
+      ],
+      "f1": [
+        73.83656763762802,
+        84.78968040156477
+      ]
+    }
+  },
+  "comparisons": [
+    {
+      "from": "closed",
+      "to": "top1",
+      "primary": true,
+      "exact_matches_gained": 92,
+      "exact_matches_lost": 6,
+      "paired": {
+        "em": {
+          "difference_pp": 43.0,
+          "ci95_pp": [
+            34.82587064676618,
+            51.01010101010101
+          ]
+        },
+        "f1": {
+          "difference_pp": 46.08961904701897,
+          "ci95_pp": [
+            37.851489237640635,
+            53.96418652217095
+          ]
+        }
+      }
+    },
+    {
+      "from": "top1",
+      "to": "top3",
+      "primary": true,
+      "exact_matches_gained": 12,
+      "exact_matches_lost": 18,
+      "paired": {
+        "em": {
+          "difference_pp": -3.0,
+          "ci95_pp": [
+            -9.803921568627452,
+            3.5
+          ]
+        },
+        "f1": {
+          "difference_pp": -0.4185181505249034,
+          "ci95_pp": [
+            -6.406088646456656,
+            5.4285031650816675
+          ]
+        }
+      }
+    },
+    {
+      "from": "top3",
+      "to": "top5",
+      "primary": true,
+      "exact_matches_gained": 12,
+      "exact_matches_lost": 13,
+      "paired": {
+        "em": {
+          "difference_pp": -0.5,
+          "ci95_pp": [
+            -6.185567010309278,
+            5.527638190954775
+          ]
+        },
+        "f1": {
+          "difference_pp": 0.21584510106166022,
+          "ci95_pp": [
+            -4.90387434597627,
+            5.299318114605177
+          ]
+        }
+      }
+    },
+    {
+      "from": "top1",
+      "to": "top5",
+      "primary": false,
+      "exact_matches_gained": 11,
+      "exact_matches_lost": 18,
+      "paired": {
+        "em": {
+          "difference_pp": -3.5,
+          "ci95_pp": [
+            -9.0,
+            2.427184466019412
+          ]
+        },
+        "f1": {
+          "difference_pp": -0.20267304946324316,
+          "ci95_pp": [
+            -5.233936169912369,
+            5.039535431814778
+          ]
+        }
+      }
+    }
+  ],
+  "retrieval_breakdown": {
+    "top1": {
+      "source_hit_n": 162,
+      "source_miss_n": 38,
+      "em_on_source_hits": 65.4320987654321,
+      "em_on_source_misses": 2.631578947368421,
+      "valid_citation_id_n": 193,
+      "citation_matches_source_n": 160
+    },
+    "top3": {
+      "source_hit_n": 179,
+      "source_miss_n": 21,
+      "em_on_source_hits": 56.424581005586596,
+      "em_on_source_misses": 0.0,
+      "valid_citation_id_n": 197,
+      "citation_matches_source_n": 149
+    },
+    "top5": {
+      "source_hit_n": 184,
+      "source_miss_n": 16,
+      "em_on_source_hits": 54.347826086956516,
+      "em_on_source_misses": 0.0,
+      "valid_citation_id_n": 198,
+      "citation_matches_source_n": 133
+    }
+  },
+  "cost": {
+    "top5_vs_top1_input_token_ratio": 3.1903907732447823,
+    "top5_vs_top1_latency_ratio": 2.1976186590414675,
+    "total_input_tokens": 525819,
+    "total_output_tokens": 29533,
+    "actual_wall_minutes": 110.96666666666667
+  },
+  "invalid_outputs": [
+    {
+      "question_id": "57268c01dd62a815002e8915",
+      "condition": "top5",
+      "question": "How was the population of mnemiopsis in The black Sea and the Sea of Azov brought under control?",
+      "error": "ValueError: Output token limit reached",
+      "raw_output": "{\n  \"answer\": \"The impact was increased by chronic overfishing, and by eutrophication that gave the entire ecosystem a short-term boost, causing the Mnemiopsis population to increase even faster than normal – and above all by the absence of efficient predators on these introduced ctenophores. Mnemiopsis populations in those areas were eventually brought under control by the accidental introduction of the Mnemiopsis-eating North American ctenophore Beroe ovata, and by a cooling of the local climate from 1991 to 1993, which significantly slowed the animal's metabolism.\",\n  \"",
+      "done_reason": "length",
+      "output_tokens": 128
+    }
+  ],
+  "oracle_non_exact_n": 69,
+  "oracle_non_exact_zero_word_overlap_n": 16,
+  "manual_citation_review": "pending; 60 outputs preselected by the frozen plan"
+}

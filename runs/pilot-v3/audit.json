@@ -1,0 +1,36 @@
+{
+  "created_utc": "2026-12-03T05:29:36.496112+00:00",
+  "complete_calls": 100,
+  "ranking_prompt_schema_and_token_checks": "passed",
+  "official_aggregate_scoring_parity": "passed",
+  "max_actual_input_tokens": 1801,
+  "max_conservative_token_bound": 8883,
+  "retrieval_breakdown": {
+    "top1": {
+      "hit_n": 14,
+      "hit_em": 92.85714285714286,
+      "miss_n": 6,
+      "miss_em": 0.0,
+      "citation_id_valid_n": 19,
+      "citation_is_gold_n": 14
+    },
+    "top3": {
+      "hit_n": 14,
+      "hit_em": 78.57142857142857,
+      "miss_n": 6,
+      "miss_em": 0.0,
+      "citation_id_valid_n": 19,
+      "citation_is_gold_n": 11
+    },
+    "top5": {
+      "hit_n": 14,
+      "hit_em": 78.57142857142857,
+      "miss_n": 6,
+      "miss_em": 0.0,
+      "citation_id_valid_n": 19,
+      "citation_is_gold_n": 11
+    }
+  },
+  "pilot_gate_passed": true,
+  "prediction_sha256": "108cc3979487afa8cd50e26ca0f0d6f67bd5d553fa4beeaf1473e2f7298e122a"
+}

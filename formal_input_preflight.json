@@ -1,0 +1,11 @@
+{
+  "max_byte_token_bounds": {
+    "closed": 1212,
+    "top1": 3167,
+    "top3": 7487,
+    "top5": 11661,
+    "oracle": 3120
+  },
+  "passed": true,
+  "note": "Checks inputs only, including diagnostic source paragraphs; no formal model calls or answer-based selection."
+}

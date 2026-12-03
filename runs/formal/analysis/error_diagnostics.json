@@ -1,0 +1,65 @@
+{
+  "created_utc": "2026-12-03T08:09:31.400441+00:00",
+  "same_top1_source_hit_questions": {
+    "n": 162,
+    "conditions": {
+      "top1": {
+        "exact_n": 106.0,
+        "em": 65.4320987654321,
+        "f1": 79.86149548529113
+      },
+      "top3": {
+        "exact_n": 94.0,
+        "em": 58.0246913580247,
+        "f1": 74.8770690641054
+      },
+      "top5": {
+        "exact_n": 92.0,
+        "em": 56.79012345679012,
+        "f1": 73.47582305762336
+      },
+      "oracle": {
+        "exact_n": 106.0,
+        "em": 65.4320987654321,
+        "f1": 79.86149548529113
+      }
+    }
+  },
+  "additional_source_hits_top5_over_top1": {
+    "n": 22,
+    "conditions": {
+      "top1": {
+        "exact_n": 1.0,
+        "em": 4.545454545454546,
+        "f1": 11.84090909090909
+      },
+      "top3": {
+        "exact_n": 7.0,
+        "em": 31.818181818181817,
+        "f1": 47.08776072412436
+      },
+      "top5": {
+        "exact_n": 8.0,
+        "em": 36.36363636363637,
+        "f1": 54.65509128552607
+      },
+      "oracle": {
+        "exact_n": 16.0,
+        "em": 72.72727272727273,
+        "f1": 87.34848484848486
+      }
+    }
+  },
+  "source_only_nonexact": {
+    "n": 69,
+    "zero_word_overlap_n": 16,
+    "positive_word_overlap_n": 53,
+    "note": "Word overlap bins are not semantic error labels; paraphrases and incomplete spans can be penalized."
+  },
+  "identical_top1_oracle_requests": {
+    "n": 162,
+    "identical_raw_answers_n": 162,
+    "different_exact_match_outcomes_n": 0
+  },
+  "analysis_status": "post-run descriptive diagnostics, not additional preregistered primary comparisons"
+}

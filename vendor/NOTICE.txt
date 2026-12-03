@@ -1,0 +1,6 @@
+Vendored file: squad_compute_score.py
+Source: https://github.com/huggingface/evaluate/blob/main/metrics/squad/compute_score.py
+Upstream: Hugging Face evaluate repository, Apache License 2.0.
+The original file identifies itself as the official evaluation script for SQuAD v1.1.
+Preserved byte-for-byte, without modifications; exact SHA-256 is in data_lock.json.
+Vendoring avoids dependence on a mutable download URL during future reproduction.

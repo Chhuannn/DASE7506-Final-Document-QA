@@ -1,0 +1,39 @@
+{
+  "created_utc": "2026-12-03T08:09:30.743858+00:00",
+  "review_type": "single-reviewer AI-assisted qualitative audit",
+  "independent_human_verified": false,
+  "not_a_validated_ground_truth_metric": true,
+  "subset": "first 20 frozen formal question IDs, all three retrieval conditions, 60 outputs",
+  "queue_sha256": "fbe46d2fe15ba7ae0635c108060c2c40ca487488bf958712162d0c0564990494",
+  "predictions_sha256": "d0116494e2f6e0ca93db3aaf08e444fe66a11fec2e80b7bc11c5e0e522f1ad84",
+  "rubric": {
+    "supported": "The actual cited passage supports the substantive answer as an answer to the question. Verbosity alone is not a failure.",
+    "unsupported": "Missing citation, wrong passage, contradiction, or a true quotation about a different question/topic/agreement.",
+    "unclear": "Abstention with no substantive answer, or partial/ambiguous support that cannot confidently establish a complete answer.",
+    "denominator": "All 20 outputs per condition; unsupported and unclear are retained. Labels measure citation grounding, not exact-match correctness.",
+    "scope": "Only the cited paragraph is credited; support elsewhere in retrieved context does not repair the cited evidence.",
+    "limits": "Assigned after results by one AI assistant, no independent human review or inter-annotator reliability. Small fixed subset; descriptive only."
+  },
+  "counts": {
+    "top1": {
+      "unsupported": 6,
+      "supported": 13,
+      "unclear": 1
+    },
+    "top3": {
+      "unclear": 1,
+      "supported": 12,
+      "unsupported": 7
+    },
+    "top5": {
+      "unsupported": 9,
+      "supported": 11
+    }
+  },
+  "total_counts": {
+    "unsupported": 22,
+    "unclear": 2,
+    "supported": 36
+  },
+  "decision_file": "runs/formal/analysis/citation_review_ai.jsonl"
+}

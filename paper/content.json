@@ -1,0 +1,381 @@
+{
+  "pages": [
+    {
+      "kind": "main",
+      "blocks": [
+        {
+          "type": "title"
+        },
+        {
+          "type": "heading",
+          "text": "Abstract"
+        },
+        {
+          "type": "p",
+          "text": "Retrieval-augmented question answering must balance evidence coverage against the cost and difficulty of reading additional context. This study varies only the number of BM25 passages supplied to a fixed local Qwen2.5-1.5B-Instruct model. A reproducible SQuAD-derived benchmark contains 200 held-out questions and a fixed corpus of 1,000 paragraphs; no-context and annotated-source conditions provide separate diagnostics. Increasing retrieval from one to five passages raises annotated-source recall from 81.0% to 92.0%, while Exact Match changes from 53.5% to 50.0% and token F1 remains approximately 66%. Mean input tokens increase 3.19-fold and mean latency increases 2.20-fold. Paired article-cluster intervals include zero for answer-quality differences between retrieval settings. The findings establish no measured answer-quality gain from larger retrieval counts in this setting, rather than a universal preference for one passage. Source-only performance and a disclosed AI-assisted citation audit expose additional reading and attribution limitations."
+        },
+        {
+          "type": "repository"
+        },
+        {
+          "type": "p",
+          "text": "<b>Keywords:</b> retrieval-augmented generation; BM25; document question answering; accuracy-cost trade-offs; reproducibility."
+        },
+        {
+          "type": "heading",
+          "text": "1. Introduction"
+        },
+        {
+          "type": "p",
+          "text": "The program in this project finds potentially relevant paragraphs and then asks a local language model to answer a question using them. Returning more paragraphs may recover evidence missed by the highest-ranked result. It also lengthens the prompt and introduces more competing details. We test whether additional retrieval produces enough answer-quality benefit to justify its measured computational cost."
+        },
+        {
+          "type": "p",
+          "text": "This project tests that question under a deliberately small, locally reproducible setup associated with the course's retrieval and context-management module. The research question is: <i>For a fixed model, corpus, retriever, and generation policy, how do one, three, and five retrieved passages change reference matching, source recall, token usage, and latency?</i> The study does not train a model or claim a new retrieval algorithm. Its contribution is a controlled comparison, complete prediction records, uncertainty estimates that respect article grouping, and a separation of retrieval, reading, and citation failures."
+        },
+        {
+          "type": "heading",
+          "text": "2. Research Questions and Study Boundaries"
+        },
+        {
+          "type": "p",
+          "text": "This study asks three paired questions: how much the first retrieved paragraph improves reference matching over no evidence; whether three or five paragraphs improve on one; and how much extra input and time these choices require. We reorganize public SQuAD 1.1 development paragraphs into a custom corpus and use one fixed quantized reader. This is not the official full SQuAD evaluation. We do not claim a new retrieval method, a literature review of retrieval systems, or a general result about all models and document collections. Actual data, model, runtime, and scoring sources are recorded separately in Appendix A."
+        }
+      ]
+    },
+    {
+      "kind": "main",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "3. Experimental Design"
+        },
+        {
+          "type": "subheading",
+          "text": "3.1 Data, sampling, and isolation"
+        },
+        {
+          "type": "p",
+          "text": "The public SQuAD 1.1 development file supplies 48 source articles. With seed 20261203, ten shuffled articles provide 20 development questions and the other 38 provide 200 formal questions. Within each split, selection cycles through shuffled articles and paragraph pools, choosing one random question per selected paragraph. Exact duplicate paragraph texts are removed before selection. No question is selected using model success, answer difficulty, or the formal outcome. Development and formal questions are article-disjoint, although semantic near-duplicates are not exhaustively removed."
+        },
+        {
+          "type": "p",
+          "text": "The corpus contains the 220 distinct annotated paragraphs required by the selected questions plus 780 randomly sampled distractor paragraphs. Every formal question is answerable from at least its annotated source in the corpus. The index contains only paragraph IDs and body text, excluding questions, answer labels, and article titles. Construction uses source labels to ensure coverage; ordinary query-time retrieval does not use them. Paragraph IDs, question order, data hashes, and the sampling procedure are frozen and released."
+        },
+        {
+          "type": "subheading",
+          "text": "3.2 Retriever and paired conditions"
+        },
+        {
+          "type": "p",
+          "text": "Both queries and paragraph bodies are lowercased and tokenized with [a-z0-9]+. We use no stopword removal or stemming, BM25 k1=1.5 and b=0.75, and positive IDF log(1+(N-df+0.5)/(df+0.5)). Repeated query terms count once. Ties are resolved by ascending paragraph ID. Each query produces one ranking; Top 1, Top 3, and Top 5 use nested prefixes in the same order."
+        },
+        {
+          "type": "p",
+          "text": "The five paired conditions are no passages, Top 1, Top 3, Top 5, and the annotated source alone. The last condition intentionally uses the source label and is a reading diagnostic, not ordinary retrieval and not a guaranteed mathematical upper bound. Each call starts without conversation history. The model sees only the current question and selected paragraphs, never reference answers or evaluation feedback."
+        },
+        {
+          "type": "config_table"
+        },
+        {
+          "type": "subheading",
+          "text": "3.3 Reader, pilot, and execution"
+        },
+        {
+          "type": "p",
+          "text": "The Ollama model release is pinned by its complete digest, with the runtime pinned to 0.5.10. A shared English instruction requests a short answer copied from supplied evidence, or NO_ANSWER if unsupported; the no-context condition may use model knowledge. A JSON schema restricts the citation to supplied IDs or an empty string, without constraining answers by labels. A 20-question pilot exposed overlong citation strings and an overly small conservative input allowance. Both were corrected before freezing the formal run. The final pilot met its development gate (85% source-only EM; 92.1% F1). No formal feedback was used to revise the model, prompts, settings, or sample."
+        }
+      ]
+    },
+    {
+      "kind": "main",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "4. Metrics and Main Results"
+        },
+        {
+          "type": "p",
+          "text": "Exact Match (EM) and word-token F1 follow the SQuAD normalization and best score over human references. Answers and citation IDs are scored separately. Missing, invalid, or output-limited answers receive zero and remain in the denominator. Source Recall@k checks inclusion of the original annotated paragraph, not merely an answer-string occurrence. It may miss alternative valid evidence. Token counts come from Ollama; latency is wall time per model request, following a separately saved warmup."
+        },
+        {
+          "type": "main_table"
+        },
+        {
+          "type": "caption",
+          "text": "Table 1. Formal results on the same 200 questions. All scores are percentages. The annotated-source row is diagnostic and is excluded from claims about ordinary retrieval. Input and output are mean tokens per request; time is mean seconds per request."
+        },
+        {
+          "type": "p",
+          "text": "Providing the highest-ranked passage raises EM from 10.5% to 53.5% and F1 from 20.3% to 66.4%. However, increasing k to three or five does not raise average answer scores. Recall increases by 11 percentage points between Top 1 and Top 5, recovering the annotated source for 22 additional questions. Higher source coverage is therefore not sufficient for a better final answer under this reader and prompt policy."
+        },
+        {
+          "type": "figure",
+          "file": "quality_cost.png",
+          "height": 185
+        },
+        {
+          "type": "caption",
+          "text": "Figure 1. Retrieval coverage increases with k while mean EM and F1 remain near their Top 1 levels (left). Mean input tokens increase substantially (right). This plot shows observed means; paired uncertainty is reported in Section 5."
+        },
+        {
+          "type": "subheading",
+          "text": "4.1 Measured cost and completion"
+        },
+        {
+          "type": "p",
+          "text": "Top 5 uses 1,076.1 mean input tokens compared with 337.3 for Top 1 (3.19x), and 12.14 rather than 5.52 mean seconds (2.20x). Output length changes less: 30.83 to 32.07 tokens. The independent local run completes all 1,000 calls in 111 minutes, with 525,819 input tokens and 29,533 output tokens, excluding the separate warmup counts. One Top 5 response reaches the 128-token output limit and is scored zero. There are no input-context rejections."
+        },
+        {
+          "type": "p",
+          "text": "These costs are computational proxies, not measured energy or monetary expenditure. Condition order rotates across questions, but shared-prefix caching can still affect time. In particular, source-only and Top 1 requests are identical on source-hit questions, so the diagnostic's lower latency should not be interpreted as an independently measured speed advantage. Input tokens provide a complementary measure unaffected by this timing interpretation."
+        }
+      ]
+    },
+    {
+      "kind": "main",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "5. Uncertainty and Error Diagnostics"
+        },
+        {
+          "type": "subheading",
+          "text": "5.1 Paired article-cluster intervals"
+        },
+        {
+          "type": "p",
+          "text": "Questions from one article are not independent topics. We therefore resample the 38 formal source articles with replacement, retaining all questions from each sampled article and preserving condition pairing. For 10,000 resamples (seed 20261203), question-weighted means and same-question differences are recomputed. Linear-interpolated 2.5th and 97.5th percentiles form pointwise 95% intervals. The released analysis code implements this procedure, following the article-cluster plan frozen before formal inference. Intervals are not simultaneous familywise bounds. No hypothesis-test p-values are computed, so the plan's conditional Holm adjustment is not invoked."
+        },
+        {
+          "type": "comparison_table"
+        },
+        {
+          "type": "caption",
+          "text": "Table 2. Second condition minus first, in percentage points (pp). The first three comparisons were specified before formal inference. Top 1 to Top 5 is a secondary descriptive comparison."
+        },
+        {
+          "type": "figure",
+          "file": "paired_intervals.png",
+          "height": 138
+        },
+        {
+          "type": "caption",
+          "text": "Figure 2. Paired EM differences and pointwise 95% article-cluster intervals. The observed reductions between retrieval settings do not establish that one passage is generally more accurate."
+        },
+        {
+          "type": "subheading",
+          "text": "5.2 Where additional evidence helps and hurts"
+        },
+        {
+          "type": "p",
+          "text": "From Top 1 to Top 5, 11 questions gain an exact match and 18 lose one, giving seven fewer matches overall. An exploratory fixed-subset diagnostic separates coverage gains from changes when evidence was already present. Among the same 162 questions whose annotated source is ranked first, exact matches fall from 106 with Top 1 to 92 with Top 5; the original evidence remains the first paragraph. Among the 22 newly covered questions, exact matches rise from 1 to 8. Thus, extra evidence helps some questions but does not compensate for losses elsewhere. These post-run groupings describe this sample and are not additional confirmatory tests or proof of a particular distraction mechanism."
+        },
+        {
+          "type": "subheading",
+          "text": "5.3 Reading limitations and strict reference matching"
+        },
+        {
+          "type": "p",
+          "text": "The annotated-source diagnostic reaches only 65.5% EM and 79.6% F1, below the small pilot's 85% and 92.1%. Of its 69 non-exact answers, 53 have positive word overlap and 16 have none. These bins are not semantic correctness labels: excessive answer spans, omitted names, reasonable paraphrases, and factual mistakes can all lose credit. The pilot consequently overstated expected reference matching on this formal sample. On all 162 identical Top 1/source-only requests, the saved raw outputs are identical, supporting within-run consistency without proving cross-hardware determinism."
+        }
+      ]
+    },
+    {
+      "kind": "main",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "6. Citation Attribution and Qualitative Review"
+        },
+        {
+          "type": "p",
+          "text": "Citation syntax and semantic support are different properties. The output schema guarantees that a nonempty citation is a supplied ID, but it cannot guarantee selection of the right paragraph or a supported answer. Across all 200 questions, valid nonempty IDs become more common as k increases, while citations matching the original source become less common. Matching the original source is itself only a provenance diagnostic: another paragraph can also support an answer."
+        },
+        {
+          "type": "citation_id_table"
+        },
+        {
+          "type": "caption",
+          "text": "Table 3. Automatic citation checks on all 200 outputs per retrieval condition. A nonempty valid ID is not evidence of semantic support; original-source identity is also not a complete support metric."
+        },
+        {
+          "type": "subheading",
+          "text": "6.1 Disclosed AI-assisted audit"
+        },
+        {
+          "type": "p",
+          "text": "The frozen plan selects the first 20 formal questions under all three retrieval conditions, yielding 60 outputs. Codex subsequently inspected each question, answer, and actually cited paragraph. Supported requires grounded answer content in relation to the question; verbosity alone does not fail. Unsupported includes absent citations, wrong passages, contradictions, and true quotations about an unrelated question. Unclear covers ambiguous or incomplete support and an abstention. Support elsewhere in the retrieved context does not repair a wrong citation. Every label includes an English rationale and, where possible, an exact evidence anchor."
+        },
+        {
+          "type": "review_table"
+        },
+        {
+          "type": "caption",
+          "text": "Table 4. Provisional single-AI-reviewer labels on 20 outputs per condition. All outputs remain in the denominator. This is not independent human annotation, a validated faithfulness benchmark, or a confidence estimate for all 200 questions."
+        },
+        {
+          "type": "p",
+          "text": "The audit records 36 supported, 22 unsupported, and 2 unclear outputs. One unclear output is NO_ANSWER; the other names accelerated frames but omits their equivalence relation in a general-relativity question. These judgments are exploratory, assigned after formal results, and have no independent human verification or inter-annotator agreement measurement. The rubric was operationalized after the main run. The frozen review subset was followed, but the planned human citation check remains outstanding. The labels must not be presented as human-validated ground truth."
+        },
+        {
+          "type": "subheading",
+          "text": "6.2 Illustrative failure modes"
+        },
+        {
+          "type": "p",
+          "text": "<b>Correct answer, wrong citation.</b> For the construction-manager question (ID 57273f27dd62a815002e9a0d), Top 5 produces the exact reference definition, yet cites a paragraph about Fort Duquesne rather than the paragraph defining construction managers. For the election-year question (ID 5726acc1f1498d1400e8e6cc), Top 5 answers 1186 correctly but cites a birth-and-family paragraph that gives 1162 and says nothing about the election. Both score EM=1 while their cited evidence fails the review rubric."
+        },
+        {
+          "type": "p",
+          "text": "<b>Supported answer, extraction penalty.</b> The petrology question's long answer copies a directly relevant sentence about fluid inclusions and high-temperature/pressure experiments. Its support can be adequate even when extra words reduce reference matching. <b>Wrong relation within relevant text.</b> A prime-elements question receives primary ideals although the cited source distinguishes prime ideals from primary ideals. These cases motivate reporting answer matching, retrieval coverage, and citation grounding separately."
+        }
+      ]
+    },
+    {
+      "kind": "main",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "7. Reproducibility, Limitations, and Implications"
+        },
+        {
+          "type": "subheading",
+          "text": "7.1 Reproducibility and execution environment"
+        },
+        {
+          "type": "p",
+          "text": "Core preparation, retrieval, inference calls, and analysis use Python 3.12 standard-library code. The measured environment is Windows 11, Python 3.12.10, Ollama 0.5.10, an AMD Ryzen 7 5800H with eight physical cores, and 13.87 GiB usable RAM. Inference is CPU-only with eight threads. A pilot-time snapshot shows approximately 2.90 GiB summed Ollama working sets and 1.31 GiB free system RAM; neither is a formal-run peak-memory measurement. The 200-question run reuses one model sequentially and completes without a recorded memory error."
+        },
+        {
+          "type": "p",
+          "text": "Each prediction preserves the question ID, condition, ranking and scores, actual request, raw output, parsed answer, citation, token statistics, wall time, and error state. The frozen plan and SHA-256 checks prevent silent changes to the code, data, model, or question order. An independent local supervisor saves progress and verifies all 1,000 unique question-condition pairs. A post-run audit reconstructs rankings, prompts, parsing, and scores; aggregate metrics agree with the standard implementation. No failed prediction is repaired or silently removed."
+        },
+        {
+          "type": "code",
+          "text": "python prepare_release.py\npython qa.py doctor\npython qa.py preflight\npython qa.py run --split test --output runs/reproduction\npython qa.py score --output runs/reproduction"
+        },
+        {
+          "type": "p",
+          "text": "The repository distinguishes a full run from saved-output verification. For the original records, python analyze_formal.py recomputes audits and uncertainty without new inference. python review_citations.py regenerates the disclosed fixed AI labels and evidence anchors; it does not produce new human judgments. Plotting and PDF generation have separate optional dependencies. Full source and data-acquisition instructions accompany the draft; the public repository URL must be inserted into the abstract after the author's upload."
+        },
+        {
+          "type": "subheading",
+          "text": "7.2 Limits of the evidence"
+        },
+        {
+          "type": "p",
+          "text": "Only one small quantized model, one seed, one BM25 configuration, and one custom corpus are tested. The corpus is constructed to contain annotated evidence, and SQuAD questions were originally written for passage-based reading rather than open-domain search. This constrains external validity. Old public text may overlap pretraining; the no-context baseline does not eliminate contamination. Article-disjoint splits reduce development leakage but do not guarantee the absence of semantic near-duplicates. The 20-question pilot was too small to establish stable expected reading performance."
+        },
+        {
+          "type": "p",
+          "text": "EM and token F1 can undervalue supported paraphrases, while a correct answer can have an unsupported citation. The provisional AI audit does not substitute for independent human evaluation. The small article-cluster sample and pointwise intervals provide limited precision; intervals spanning zero do not establish equivalence. Latency depends on cache reuse, hardware, and load, and no energy or monetary cost is measured. One output-limit failure contributes at most 0.5 percentage points to Top 5 EM, so it cannot by itself explain the 3.5-point observed gap. Any later tuning must be disclosed as a separate experiment rather than selected retrospectively on this test set."
+        },
+        {
+          "type": "heading",
+          "text": "8. Conclusion"
+        },
+        {
+          "type": "p",
+          "text": "Under this fixed local setup, retrieving five rather than one paragraph improves annotated-source recall but offers no observed average answer-quality gain while increasing input tokens 3.19-fold. Retrieval settings remain statistically uncertain in answer quality, and the source-only diagnostic reveals a substantial reader limitation. A practical implication is to evaluate retrieval coverage, reading performance, attribution, and cost together before increasing context. The contribution is an auditable case study of this trade-off, not a claim that more retrieval is universally harmful or that the resulting assistant is highly reliable."
+        }
+      ]
+    },
+    {
+      "kind": "appendix",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Appendix A. Data and Software Provenance"
+        },
+        {
+          "type": "p",
+          "text": "This appendix identifies the experimental artifacts actually used and their licensing. These source records are not a literature review or a claim that the author has read background research papers."
+        },
+        {
+          "type": "subheading",
+          "text": "A.1 Dataset"
+        },
+        {
+          "type": "p",
+          "text": "The experiment uses the public SQuAD 1.1 development JSON from the SQuAD project maintained by Pranav Rajpurkar and collaborators. Source: https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json. Project and data-license information: https://rajpurkar.github.io/SQuAD-explorer/. Dataset license: CC BY-SA 4.0. This project deduplicates, samples, and reorganizes that data; it does not create the original questions or reference answers. Exact source and prepared-file hashes are recorded in data_lock.json."
+        },
+        {
+          "type": "subheading",
+          "text": "A.2 Model and runtime"
+        },
+        {
+          "type": "p",
+          "text": "The local model is the Ollama qwen2.5:1.5b-instruct release, Q4_K_M, identified by its full model digest. Release source: https://ollama.com/library/qwen2.5:1.5b-instruct. The model release identifies an Apache-2.0 license. Model weights must be obtained separately and are not included in the source package. The runtime is Ollama 0.5.10; its API documentation is https://github.com/ollama/ollama/blob/v0.5.10/docs/api.md. Model metadata, runtime version, generation options, and the original requests are preserved in project records."
+        },
+        {
+          "type": "subheading",
+          "text": "A.3 Standard scoring implementation"
+        },
+        {
+          "type": "p",
+          "text": "The independent scoring comparison uses the SQuAD 1.1 scoring script distributed in Hugging Face's evaluate repository: https://github.com/huggingface/evaluate/blob/main/metrics/squad/compute_score.py. The exact downloaded bytes and their SHA-256 are preserved. The upload package includes an unchanged vendored copy and the upstream license and attribution notice so reproduction does not depend on the current contents of a mutable source URL."
+        },
+        {
+          "type": "subheading",
+          "text": "A.4 Assistance and review status"
+        },
+        {
+          "type": "p",
+          "text": "Codex assisted with design, code, analysis, qualitative citation review, and writing. All experimental predictions came from the recorded local Qwen calls. The qualitative review is explicitly AI-assisted and has not been independently human-verified. The author should check the labels, interpretations, and final wording before submission. No independent annotator or additional model run is claimed."
+        },
+        {
+          "type": "p",
+          "text": "The document remains a draft while the author reviews it. The abstract must contain the real public repository URL before submission. The paper's substantive numerical results come from the preserved experiment; this revision does not alter predictions, scores, model settings, or the frozen test set."
+        }
+      ]
+    },
+    {
+      "kind": "appendix",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Appendix B. Exact Setup and Reproduction"
+        },
+        {
+          "type": "subheading",
+          "text": "B.1 Shared system instruction"
+        },
+        {
+          "type": "system_prompt"
+        },
+        {
+          "type": "subheading",
+          "text": "B.2 User template and output constraints"
+        },
+        {
+          "type": "code",
+          "text": "Passages:\n[passage_id]\n<verbatim paragraph body>\n...\n\nQuestion: <question text>\nReturn JSON with answer and citation:"
+        },
+        {
+          "type": "p",
+          "text": "With no passages, the body is (No passages supplied.). The JSON object has two required string fields, answer and citation; additional properties are disabled. Citation is an enum containing the empty string and the supplied paragraph IDs. No reference answer is used in this grammar. The request uses stream=false and keep_alive=30m. The full original request for each call is in predictions.jsonl."
+        },
+        {
+          "type": "subheading",
+          "text": "B.3 Frozen identities"
+        },
+        {
+          "type": "hashes"
+        },
+        {
+          "type": "subheading",
+          "text": "B.4 Saved-output analysis and paper regeneration"
+        },
+        {
+          "type": "code",
+          "text": "python analyze_formal.py\npython error_analysis.py\npython review_citations.py\npython -m pip install -r requirements-paper.txt\npython build_paper.py\npython build_release.py"
+        },
+        {
+          "type": "p",
+          "text": "The first command audits existing formal outputs and regenerates article-cluster intervals. The next two produce post-run diagnostics and fixed, disclosed AI-assisted review labels; neither calls an LLM. build_paper.py creates standalone figures, this PDF, and a build record. Report rendering dependencies are optional for the core experiment. Exact full inference commands, runtime installation, data licensing, and expected duration are in README.md. To finalize the draft after upload, set repository_url in paper_metadata.json to the real public HTTPS repository URL and rerun build_paper.py. Do not replace the frozen prediction records."
+        }
+      ]
+    }
+  ]
+}

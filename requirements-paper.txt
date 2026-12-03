@@ -1,0 +1,5 @@
+# Optional PDF/figure dependencies; core experiment needs none.
+reportlab==4.4.9
+matplotlib==3.9.0
+pypdf==6.21.4
+Pillow==10.4.0

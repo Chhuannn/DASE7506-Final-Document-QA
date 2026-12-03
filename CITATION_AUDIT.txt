@@ -1,0 +1,19 @@
+Provisional AI-assisted Citation Audit
+
+This is a qualitative review by Codex, not independent human annotation or an automatic validated faithfulness score.
+The frozen first 20 formal questions were inspected under Top 1, Top 3 and Top 5, for 60 outputs.
+Supported means the cited paragraph supports the answer in relation to the question; word-for-word matching is not required.
+Unsupported includes missing citations, wrong passages, contradictions, and quotations about unrelated questions.
+Unclear includes an abstention and an incomplete equivalence-principle answer. All outputs remain in the denominator.
+
+Condition | Supported | Unsupported | Unclear | Supported / all outputs
+top1 | 13 | 6 | 1 | 13/20
+top3 | 12 | 7 | 1 | 12/20
+top5 | 11 | 9 | 0 | 11/20
+
+Each label, English rationale, and verbatim evidence anchor is in citation_review_ai.jsonl.
+A correct-looking construction-manager definition cited a Fort Duquesne paragraph (Q6, Top 5).
+The correct 1186 election year cited a birth-and-family paragraph (Q19, Top 5).
+The petrology answer was lengthy but directly supported (Q7, all conditions).
+The audit therefore distinguishes citation failure from extraction-boundary penalties.
+A human should review these labels before they are treated as human-validated findings. No labels have been silently promoted to human ground truth.

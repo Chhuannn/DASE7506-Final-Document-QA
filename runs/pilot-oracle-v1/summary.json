@@ -1,0 +1,20 @@
+{
+  "split": "dev",
+  "n_questions": 20,
+  "actual_calls": 20,
+  "conditions": {
+    "oracle": {
+      "n": 20,
+      "em": 80.0,
+      "f1": 87.08333333333333,
+      "retrieval_hit_rate": null,
+      "invalid_outputs": 2,
+      "context_rejections": 0,
+      "mean_input_tokens": 376.7,
+      "mean_output_tokens": 51.6,
+      "mean_seconds": 7.466845680051483,
+      "total_seconds": 149.33691360102966
+    }
+  },
+  "pilot_gate_passed": false
+}

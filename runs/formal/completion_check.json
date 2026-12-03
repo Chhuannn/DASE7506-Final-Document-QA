@@ -1,0 +1,9 @@
+{
+  "verified_utc": "2026-12-03T07:51:02.537710+00:00",
+  "expected_calls": 1000,
+  "actual_calls": 1000,
+  "coverage": "complete, unique, frozen question-condition pairs",
+  "standard_scoring_parity": "passed",
+  "predictions_sha256": "d0116494e2f6e0ca93db3aaf08e444fe66a11fec2e80b7bc11c5e0e522f1ad84",
+  "invalid_outputs": 1
+}
